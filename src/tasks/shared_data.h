@@ -1,5 +1,5 @@
-#ifndef STATE_MACHINE_H
-#define STATE_MACHINE_H
+#ifndef SHARED_DATA_H
+#define SHARED_DATA_H
 
 /**
  * @file shared_data.h
@@ -102,4 +102,4 @@ namespace shared {
     inline uint32_t LastCheckIn(TaskId id) { return g_check_in_ms[static_cast<size_t>(id)].load(); }
 
 } // namespace shared
-#endif // STATE_MACHINE_H
+#endif // SHARED_DATA_H
