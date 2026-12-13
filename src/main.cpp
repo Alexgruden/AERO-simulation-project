@@ -50,3 +50,8 @@ void setup() {
     StartTask(can_rx_task, "can_rx", task_config::kCanRxPriority);
     StartTask(supervisor_task, "supervisor", task_config::kSupervisorPriority);
 }
+
+void loop() {
+    // Everything runs in the setup tasks, nothing to do in loop, so delete loop
+    vTaskDelete(nullptr);
+}
