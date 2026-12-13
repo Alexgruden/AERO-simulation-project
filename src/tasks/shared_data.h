@@ -76,6 +76,14 @@ namespace shared {
         xQueueOverwrite(g_outputs_mailbox, &outputs);
     }
 
+    inline std::atomic<uint32_t> g_check_in_ms[static_cast<size_t>(TaskId::kCount)];
+
+    inline void SetCan(const CanData& data) { xQueueOverwrite(g_can_mailbox, &data); }
+    inline CanData GetCan() {
+        CanData copy;
+        xQueuePeek(g_can_mailbox, &copy, 0);
+        return copy;
+    }
 
     inline void SetPins(const PinData& data) { xQueueOverwrite(g_pins_mailbox, &data); }
     inline PinData GetPins() {

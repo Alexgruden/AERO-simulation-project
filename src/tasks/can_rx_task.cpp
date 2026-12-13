@@ -59,3 +59,39 @@ void can_rx_task(void* params) {
                     can.inverter = {true, now_ms};  // TODO: Get Inverter Manual 
                     can_changed = true;
                     break;
+#ifdef SIMULATION_MODE
+                // Simulator ESP32 sends the readings the pins would give natually
+                case can_id::kSimAnalogInputs:
+                    if (frame.dlc >= 8) {
+                        sim_pins.pedal_0_mv = ReadU16(&frame.data[0]);
+                        sim_pins.pedal_1_mv = ReadU16(&frame.data[2]);
+                        sim_pins.front_brake_mv = ReadU16(&frame.data[4]);
+                        sim_pins.rear_brake_mv = ReadU16(&frame.data[6]);
+                        shared::SetPins(sim_pins);
+                    }
+                    break;
+
+                case can_id::kSimDigitalInputs:
+                    if (frame.dlc >= 1) {
+                        sim_pins.start_button = (frame.data[0] & 0x01) != 0;
+                        sim_pins.bms_fault = (frame.data[0] & 0x02) != 0;
+                        sim_pins.insulation_fault = (frame.data[0] & 0x04) != 0;
+                        sim_pins.vicor_fault = (frame.data[0] & 0x08) != 0;
+                        shared::SetPins(sim_pins);
+                    }
+                    break;
+#endif
+
+                default:
+                    break; // not a message the TSMCU uses/Error handling safety net
+            }
+
+            if (can_changed) {
+                shared::SetCan(can);
+            }
+        }
+
+        can_poll_health();  // recovers from bus-off (twai_init)
+        shared::CheckIn(TaskId::kCanRx, millis());
+    }
+}
