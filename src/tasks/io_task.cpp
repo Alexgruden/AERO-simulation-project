@@ -36,3 +36,35 @@ namespace { // For simulation mode, this namespace is empty; otherwise it contai
     }
     #endif
 }  // namespace
+
+void io_task(void* params) {
+    // No params passed to the function directly, but the function signature requires a void pointer for FreeRTOS task creation.
+    (void)params;
+
+    // setup() turned the lamp check on just before this task started.
+    const uint32_t lamp_check_start_ms = millis();
+
+    TickType_t last_wake = xTaskGetTickCount();
+
+    for (;;) {
+        vTaskDelayUntil(&last_wake, pdMS_TO_TICKS(task_config::kIoPeriodMs));
+        const uint32_t now_ms = millis();
+
+#ifndef SIMULATION_MODE // No Sim mode: the simulator sends the pin readings over CAN, so this task doesn't read them. 
+        shared::SetPins(ReadPins()); 
+#endif
+
+        const StateMachineOutputs out = shared::GetOutputs();
+
+        // REQ_SS3_002: ready-to-drive buzzer.
+        digitalWrite(PIN_RTD_BUZZER, out.buzzer_on ? HIGH : LOW);
+
+        // REQ_BOOT_008: lamp check off after kLampCheckDurationMs.
+        const bool lamp_check_on = (now_ms - lamp_check_start_ms) < kLampCheckDurationMs;
+        digitalWrite(PIN_LAMP_CHECK, lamp_check_on ? HIGH : LOW);
+
+        /** TODO: Breaklight pin and function TBD */
+
+        shared::CheckIn(TaskId::kIo, now_ms);
+    }
+}
