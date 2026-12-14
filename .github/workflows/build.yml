@@ -3,8 +3,6 @@ name: Build and test
 # What to trigger for
 on:
   push:
-    branches:
-      - main
   pull_request:
 
 # What jobs to run when one of the triggers is activated

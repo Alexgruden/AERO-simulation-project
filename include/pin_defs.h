@@ -23,6 +23,7 @@
 #define PIN_RTD_BUZZER      14
 #define PIN_VICOR_ENABLE    13
 #define PIN_BRAKE_LIGHT     37 // TODO: check with george to confirm which pin is used for the brake light
+#define PIN_LAMP_CHECK      36 /** TODO: TBD upon board revision */
 
 // --- FAULT input pins---
 #define PIN_FAULT_BMS       15
