@@ -12,15 +12,7 @@
 #include "esp_err.h"
 #include "pin_defs.h"
 
-/**
- * @brief SDK-independent CAN 2.0 frame container.
- */
-struct CanFrame {
-    uint32_t id;        /**< 11-bit standard or 29-bit extended CAN identifier. */
-    uint8_t dlc;        /**< Data Length Code (valid range: 0–8 bytes). */
-    bool extended_id;   /**< True for 29-bit extended ID; false for 11-bit standard ID. */
-    uint8_t data[8];    /**< Raw payload bytes (zero-padded up to 8 bytes). */
-};
+#include "shared_types.h"  // CanFrame
 
 /**
  * @brief Initializes the TWAI peripheral, arms error/Bus-Off alerts, and starts the bus.
