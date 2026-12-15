@@ -53,3 +53,5 @@
 
 // --- State Machine Inputs ---
 #define PIN_START_BUTTON    8
+
+#endif  // BOARD_CLASS_ESP32
