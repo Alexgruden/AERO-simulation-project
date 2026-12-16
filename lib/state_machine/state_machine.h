@@ -125,6 +125,10 @@ class StateMachine {
     // Draft decision (not yet in requirements.md): after a precharge timeout, wait for the shutdown
     // loop to open and close again before retrying, so a failing precharge isn't retried forever.
     bool precharge_locked_out_ = false;
+
+    // Draft decision (not yet in requirements.md): after a Vicor fault, wait for the shutdown
+    // loop to open and close again before retrying, so a failing Vicor isn't retried forever.
+    bool vicor_locked_out_ = false;  // set by a Vicor fault, cleared when the shutdown loop opens
 };
 
 #endif // STATE_MACHINE_H
