@@ -17,9 +17,10 @@ StateMachineOutputs StateMachine::Update(const StateMachineInputs& in) {
     const bool start_pressed_now = in.start_button && !start_was_pressed_;
     start_was_pressed_ = in.start_button;
 
-    // TBD decision: opening the shutdown loop clears the precharge lockout.
+    // TBD decision: opening the shutdown loop clears the precharge and vicor lockout.
     if (state_ == SystemState::kTractiveSystemOff && !in.loop_closed) {
         precharge_locked_out_ = false;
+        vicor_locked_out_ = false;
     }
 
     uint16_t faults = CheckFaults(in);
